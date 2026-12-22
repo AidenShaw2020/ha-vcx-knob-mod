@@ -27,7 +27,8 @@ jobs:
 
       - name: Build HACS release archive
         run: |
-          cp LICENSE NOTICE.md custom_components/vcx_knob/
+          cmp LICENSE custom_components/vcx_knob/LICENSE
+          cmp NOTICE.md custom_components/vcx_knob/NOTICE.md
           cd custom_components/vcx_knob
           zip -r ../../vcx_knob.zip . -x '*/__pycache__/*' '*.pyc'
 
