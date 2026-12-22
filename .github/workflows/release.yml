@@ -27,8 +27,9 @@ jobs:
 
       - name: Build HACS release archive
         run: |
+          cp LICENSE NOTICE.md custom_components/vcx_knob/
           cd custom_components/vcx_knob
-          zip -r ../../vcx_knob.zip .
+          zip -r ../../vcx_knob.zip . -x '*/__pycache__/*' '*.pyc'
 
       - name: Verify release archive layout
         run: |
@@ -37,6 +38,9 @@ jobs:
 
           with zipfile.ZipFile("vcx_knob.zip") as archive:
               names = set(archive.namelist())
+              for file in ("LICENSE", "NOTICE.md"):
+                  with open(file, "rb") as source:
+                      assert archive.read(file) == source.read(), file
               assert "manifest.json" in names, "manifest.json must be at ZIP root"
               assert "__init__.py" in names, "__init__.py must be at ZIP root"
               assert not any(name.startswith("vcx_knob/") for name in names), (
